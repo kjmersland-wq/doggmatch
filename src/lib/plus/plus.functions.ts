@@ -3,7 +3,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { PlanId } from "./plans";
 import { founderEmailFromClaims, isFounderEmail } from "./founder";
 import { PURCHASES_ENABLED, PURCHASES_PAUSED_ERROR } from "@/lib/purchases";
-import type { StripeEnv } from "@/lib/stripe.server";
+import type { PaymentsEnv } from "@/lib/paddle";
 
 export type MembershipStatus = {
   subscribed: boolean;
@@ -14,7 +14,7 @@ export type MembershipStatus = {
   lifetime: boolean;
 };
 
-/** Human-readable Stripe price IDs (lookup keys) for each DoggMatch+ plan. */
+/** Stable plan keys stored in subscriptions.price_id (the real Paddle price ids differ per environment). */
 export const PRICE_FOR_PLAN: Record<PlanId, string> = {
   monthly: "plus_monthly",
   yearly: "plus_yearly",
@@ -26,100 +26,70 @@ function planForPrice(priceId: string | null | undefined): PlanId | null {
   return null;
 }
 
-/** Partner benefit: 25% off the first 12 months, a promotion code in Stripe. */
+/** Partner benefit: 25% off the first 12 months, a discount code in Paddle. */
 export const PARTNER_DISCOUNT_CODE = "DMPARTNER25";
 
-// Look up an existing Customer by userId metadata (then by email), or
-// create one. Putting userId on the Customer object is what makes later
-// reads (portal, dashboards, subscriptions.search) resolvable.
-async function resolveOrCreateCustomer(
-  stripe: ReturnType<typeof import("@/lib/stripe.server").createStripeClient>,
-  options: { email?: string; userId?: string },
-): Promise<string> {
-  if (options.userId && !/^[a-zA-Z0-9_-]+$/.test(options.userId)) {
-    throw new Error("Invalid userId");
-  }
-  if (options.userId) {
-    const found = await stripe.customers.search({
-      query: `metadata['userId']:'${options.userId}'`,
-      limit: 1,
-    });
-    const hit = found.data[0];
-    if (hit) return hit.id;
-  }
-  if (options.email) {
-    const existing = await stripe.customers.list({ email: options.email, limit: 1 });
-    const customer = existing.data[0];
-    if (customer) {
-      if (options.userId && customer.metadata?.["userId"] !== options.userId) {
-        await stripe.customers.update(customer.id, {
-          metadata: { ...customer.metadata, userId: options.userId },
-        });
-      }
-      return customer.id;
-    }
-  }
-  const created = await stripe.customers.create({
-    ...(options.email && { email: options.email }),
-    ...(options.userId && { metadata: { userId: options.userId } }),
-  });
-  return created.id;
-}
-
 /**
- * The shared 25%-for-12-months partner discount. Created lazily the first
- * time a partner code is used, then reused. Returns the promotion code id.
+ * Makes sure the shared partner discount exists in Paddle (25% for the first
+ * 12 billing periods) and returns its checkout code. Created lazily the first
+ * time a partner code is used, then reused.
  */
-async function ensurePartnerPromotionCode(
-  stripe: ReturnType<typeof import("@/lib/stripe.server").createStripeClient>,
-): Promise<string> {
-  const existing = await stripe.promotionCodes.list({ code: PARTNER_DISCOUNT_CODE, limit: 1 });
-  const promo0 = existing.data[0];
-  if (promo0) return promo0.id;
-
-  let couponId: string;
-  try {
-    const coupon = await stripe.coupons.retrieve(PARTNER_DISCOUNT_CODE);
-    couponId = coupon.id;
-  } catch {
-    const coupon = await stripe.coupons.create({
-      id: PARTNER_DISCOUNT_CODE,
-      percent_off: 25,
-      duration: "repeating",
-      duration_in_months: 12,
-      name: "DoggMatch partner — 25% off the first year",
-    });
-    couponId = coupon.id;
-  }
-
-  const promo = await stripe.promotionCodes.create({
-    promotion: { type: "coupon", coupon: couponId },
-    code: PARTNER_DISCOUNT_CODE,
+async function ensurePartnerDiscount(env: PaymentsEnv): Promise<string> {
+  const { paddleFetch } = await import("@/lib/paddle.server");
+  const found = await paddleFetch<{ data: Array<{ id: string; code: string | null }> }>(
+    env,
+    `/discounts?code=${encodeURIComponent(PARTNER_DISCOUNT_CODE)}`,
+  );
+  if (found.data?.some((d) => d.code === PARTNER_DISCOUNT_CODE)) return PARTNER_DISCOUNT_CODE;
+  await paddleFetch(env, "/discounts", {
+    method: "POST",
+    body: JSON.stringify({
+      amount: "25",
+      description: "DoggMatch partner — 25% off the first year",
+      type: "percentage",
+      enabled_for_checkout: true,
+      code: PARTNER_DISCOUNT_CODE,
+      recur: true,
+      maximum_recurring_intervals: 12,
+    }),
   });
-  return promo.id;
+  return PARTNER_DISCOUNT_CODE;
 }
+
+export type PlusCheckoutPayload = {
+  priceId: string;
+  email: string | null;
+  discountCode: string | null;
+  customData: Record<string, string>;
+  successUrl: string;
+};
 
 /**
  * Starts a DoggMatch+ checkout: validates the plan and any partner code,
- * records the referral, and returns the client secret for embedded checkout.
+ * records the referral, and returns what Paddle.js needs to open the overlay.
+ * (Paddle is the merchant of record: it collects payment, handles VAT and
+ * sends the receipt.)
  */
 export const createPlusCheckout = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: { plan: PlanId; code?: string; successPath?: string; environment: StripeEnv }) => {
-    if (data?.plan !== "monthly" && data?.plan !== "yearly") throw new Error("Unknown plan");
-    if (data?.environment !== "sandbox" && data?.environment !== "live") throw new Error("Unknown environment");
-    const path =
-      typeof data.successPath === "string" && /^\/[a-z/-]{0,40}$/.test(data.successPath)
-        ? data.successPath
-        : "/checkout/success";
-    return {
-      plan: data.plan,
-      code: typeof data.code === "string" ? data.code.trim().toUpperCase().slice(0, 40) : "",
-      successPath: path,
-      environment: data.environment,
-    };
-  })
-  .handler(async ({ data, context }): Promise<{ clientSecret: string } | { error: string }> => {
+  .inputValidator(
+    (data: { plan: PlanId; code?: string; successPath?: string; environment: PaymentsEnv }) => {
+      if (data?.plan !== "monthly" && data?.plan !== "yearly") throw new Error("Unknown plan");
+      if (data?.environment !== "sandbox" && data?.environment !== "live")
+        throw new Error("Unknown environment");
+      const path =
+        typeof data.successPath === "string" && /^\/[a-z/-]{0,40}$/.test(data.successPath)
+          ? data.successPath
+          : "/checkout/success";
+      return {
+        plan: data.plan,
+        code: typeof data.code === "string" ? data.code.trim().toUpperCase().slice(0, 40) : "",
+        successPath: path,
+        environment: data.environment,
+      };
+    },
+  )
+  .handler(async ({ data, context }): Promise<PlusCheckoutPayload | { error: string }> => {
     if (!PURCHASES_ENABLED) return { error: PURCHASES_PAUSED_ERROR };
     const email = (context.claims?.email as string | undefined) ?? null;
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -147,54 +117,29 @@ export const createPlusCheckout = createServerFn({ method: "POST" })
     }
 
     try {
-      const { createStripeClient, getStripeErrorMessage } = await import("@/lib/stripe.server");
-      const stripe = createStripeClient(data.environment);
-
-      const prices = await stripe.prices.list({ lookup_keys: [PRICE_FOR_PLAN[data.plan]] });
-      const stripePrice = prices.data[0];
-      if (!stripePrice) throw new Error("Price not found");
-
-      const customerId = await resolveOrCreateCustomer(stripe, {
-        ...(email ? { email } : {}),
-        userId: context.userId,
-      });
-
-      const promotionCodeId = partnerId ? await ensurePartnerPromotionCode(stripe) : null;
+      const { paddlePriceId } = await import("@/lib/paddle.server");
+      const priceId = paddlePriceId(data.environment, data.plan);
+      const discountCode = partnerId ? await ensurePartnerDiscount(data.environment) : null;
       const { trustedOrigin } = await import("@/lib/trusted-origin");
 
-      const session = await stripe.checkout.sessions.create({
-        line_items: [{ price: stripePrice.id, quantity: 1 }],
-        mode: "subscription",
-        ui_mode: "embedded_page",
-        return_url: `${trustedOrigin()}${data.successPath}?session_id={CHECKOUT_SESSION_ID}`,
-        customer: customerId,
-        // Full compliance handling: Stripe handles tax, fraud, disputes and
-        // transaction-level support for buyers in ~80 countries (+3.5%).
-        managed_payments: { enabled: true },
-        ...(promotionCodeId ? { discounts: [{ promotion_code: promotionCodeId }] } : {}),
-        metadata: {
+      return {
+        priceId,
+        email,
+        discountCode,
+        successUrl: `${trustedOrigin()}${data.successPath}`,
+        // Paddle copies custom data onto the transaction and the subscription,
+        // which is how the webhook knows whose membership to activate.
+        customData: {
           userId: context.userId,
           site: "doggmatch.com",
           plan: data.plan,
-          managed_payments: "true",
           ...(partnerId ? { partnerCode: data.code } : {}),
         },
-        subscription_data: {
-          metadata: {
-            userId: context.userId,
-            site: "doggmatch.com",
-            plan: data.plan,
-            ...(partnerId ? { partnerCode: data.code } : {}),
-          },
-        },
-      } as Parameters<typeof stripe.checkout.sessions.create>[0]);
-
-      if (!session.client_secret) throw new Error("Stripe did not return a client secret");
-      return { clientSecret: session.client_secret };
+      };
     } catch (error) {
-      const { getStripeErrorMessage } = await import("@/lib/stripe.server");
-      console.error("[plus] stripe checkout failed", getStripeErrorMessage(error));
-      return { error: getStripeErrorMessage(error) };
+      const { getPaddleErrorMessage } = await import("@/lib/paddle.server");
+      console.error("[plus] paddle checkout failed", getPaddleErrorMessage(error));
+      return { error: getPaddleErrorMessage(error) };
     }
   });
 
@@ -235,7 +180,7 @@ export const confirmPartnerReferral = createServerFn({ method: "POST" })
 /** Is this person a DoggMatch+ member right now? Read from our subscriptions table. */
 export const getMembership = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: { environment: StripeEnv }) => ({
+  .inputValidator((data: { environment: PaymentsEnv }) => ({
     environment: data?.environment === "live" ? ("live" as const) : ("sandbox" as const),
   }))
   .handler(async ({ data, context }): Promise<MembershipStatus> => {
@@ -299,9 +244,12 @@ export const getMembership = createServerFn({ method: "POST" })
 /** Open the billing portal so people can change or cancel their membership. */
 export const openBillingPortal = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: { environment: StripeEnv; returnUrl?: string }) => ({
+  .inputValidator((data: { environment: PaymentsEnv; returnUrl?: string }) => ({
     environment: data?.environment === "live" ? ("live" as const) : ("sandbox" as const),
-    returnUrl: typeof data?.returnUrl === "string" && data.returnUrl.startsWith("https://") ? data.returnUrl : undefined,
+    returnUrl:
+      typeof data?.returnUrl === "string" && data.returnUrl.startsWith("https://")
+        ? data.returnUrl
+        : undefined,
   }))
   .handler(async ({ data, context }): Promise<{ url: string } | { error: string }> => {
     const { data: rows } = await context.supabase
@@ -316,15 +264,15 @@ export const openBillingPortal = createServerFn({ method: "POST" })
     if (!customerId) throw new Error("There's no membership on this account yet.");
 
     try {
-      const { createStripeClient, getStripeErrorMessage } = await import("@/lib/stripe.server");
-      const stripe = createStripeClient(data.environment);
-      const portal = await stripe.billingPortal.sessions.create({
-        customer: customerId,
-        ...(data.returnUrl && { return_url: data.returnUrl }),
-      });
-      return { url: portal.url };
+      const { paddleFetch } = await import("@/lib/paddle.server");
+      const res = await paddleFetch<{ data: { urls: { general: { overview: string } } } }>(
+        data.environment,
+        `/customers/${encodeURIComponent(customerId)}/portal-sessions`,
+        { method: "POST", body: JSON.stringify({}) },
+      );
+      return { url: res.data.urls.general.overview };
     } catch (error) {
-      const { getStripeErrorMessage } = await import("@/lib/stripe.server");
-      return { error: getStripeErrorMessage(error) };
+      const { getPaddleErrorMessage } = await import("@/lib/paddle.server");
+      return { error: getPaddleErrorMessage(error) };
     }
   });

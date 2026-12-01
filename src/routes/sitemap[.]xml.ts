@@ -81,6 +81,7 @@ function collect(): SitemapEntry[] {
     { path: "/contact", changefreq: "yearly", priority: "0.5" },
     { path: "/privacy", changefreq: "yearly", priority: "0.3" },
     { path: "/terms", changefreq: "yearly", priority: "0.3" },
+    { path: "/refunds", changefreq: "yearly", priority: "0.3" },
   ];
 
   const breedPages = breeds.flatMap((b) => [

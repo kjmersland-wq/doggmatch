@@ -5,8 +5,7 @@ import { createPlusCheckout } from "@/lib/plus/plus.functions";
 import type { PlanId } from "@/lib/plus/plans";
 import { useMembership } from "@/hooks/use-membership";
 import { readPartnerCode } from "@/components/dogmatch/plus/partner-code";
-import { StripeEmbeddedCheckout } from "@/components/StripeEmbeddedCheckout";
-import { getStripeEnvironment } from "@/lib/stripe";
+import { getPaymentsEnvironment, openPaddleCheckout } from "@/lib/paddle";
 import { cn } from "@/lib/utils";
 import { useCopy, useLocale } from "@/i18n";
 import { withLangPrefix } from "@/lib/localized-path";
@@ -103,6 +102,19 @@ const copy = {
   },
 } as const;
 
+/** Paddle checkout language for each site language (Paddle falls back to English if it is unsure). */
+const PADDLE_LOCALE: Record<string, string> = {
+  en: "en",
+  no: "no",
+  pl: "pl",
+  dk: "da",
+  se: "sv",
+  fi: "fi",
+  de: "de",
+  fr: "fr",
+  nl: "nl",
+};
+
 /** Takes someone from the pricing card straight into secure checkout. */
 export function JoinPlusButton({ plan, tone = "primary", label, className }: Props) {
   const c = useCopy(copy);
@@ -113,7 +125,6 @@ export function JoinPlusButton({ plan, tone = "primary", label, className }: Pro
   const { membership, signedIn, loading } = useMembership();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [clientSecret, setClientSecret] = useState<string | null>(null);
 
   const already = membership.subscribed;
 
@@ -132,10 +143,17 @@ export function JoinPlusButton({ plan, tone = "primary", label, className }: Pro
     try {
       const successPath = locale === "en" ? "/checkout/success" : `/${locale}/checkout/success`;
       const result = await startCheckout({
-        data: { plan, code: readPartnerCode(), successPath, environment: getStripeEnvironment() },
+        data: { plan, code: readPartnerCode(), successPath, environment: getPaymentsEnvironment() },
       });
       if ("error" in result) throw new Error(result.error);
-      setClientSecret(result.clientSecret);
+      await openPaddleCheckout({
+        priceId: result.priceId,
+        ...(result.email ? { email: result.email } : {}),
+        ...(result.discountCode ? { discountCode: result.discountCode } : {}),
+        customData: result.customData,
+        successUrl: result.successUrl,
+        ...(PADDLE_LOCALE[locale] ? { locale: PADDLE_LOCALE[locale] } : {}),
+      });
     } catch {
       setError(c.error);
     } finally {
@@ -143,7 +161,13 @@ export function JoinPlusButton({ plan, tone = "primary", label, className }: Pro
     }
   }
 
-  const text = busy ? c.opening : already ? c.already : !signedIn ? c.signInToJoin : (label ?? c.join);
+  const text = busy
+    ? c.opening
+    : already
+      ? c.already
+      : !signedIn
+        ? c.signInToJoin
+        : (label ?? c.join);
 
   const paused = !PURCHASES_ENABLED && !already;
 
@@ -186,25 +210,6 @@ export function JoinPlusButton({ plan, tone = "primary", label, className }: Pro
         <p role="alert" className="mt-3 text-sm leading-relaxed text-accent">
           {error}
         </p>
-      )}
-
-      {clientSecret && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-foreground/60 p-4 backdrop-blur-sm sm:items-center"
-        >
-          <div className="relative w-full max-w-2xl rounded-3xl bg-background p-4 shadow-2xl sm:p-6">
-            <button
-              type="button"
-              onClick={() => setClientSecret(null)}
-              className="absolute right-4 top-4 z-10 rounded-full border border-border bg-background px-4 py-2 text-sm hover:bg-surface"
-            >
-              {c.close}
-            </button>
-            <StripeEmbeddedCheckout clientSecret={clientSecret} />
-          </div>
-        </div>
       )}
     </div>
   );

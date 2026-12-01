@@ -63,7 +63,7 @@ const copy = {
     title: "The terms, in plain language",
     intro:
       "These are the terms you agree to when you use DoggMatch. We've tried to write them the way we'd explain them to you in person, without hiding anything in the small print.",
-    updated: "16 August 2026",
+    updated: "1 December 2026",
     contactPage: "contact page",
     privacyNotice: "privacy notice",
     writeToUs: "write to us",
@@ -87,8 +87,8 @@ const copy = {
       membership: {
         title: "DoggMatch+ membership and billing",
         items: [
-          "DoggMatch+ costs €8.69 per month or €61.99 per year. Prices include VAT where it applies.",
-          "Payments are handled securely by Stripe. We never see your card details. Stripe provides the payment service and sends your receipt by email.",
+          "DoggMatch+ costs €9.99 per month or €69.99 per year. Prices include VAT where it applies.",
+          "Payments are handled by our online reseller Paddle.com, the Merchant of Record for all our orders. Paddle takes your payment, sends your receipt and invoice by email, answers payment-related customer questions and handles refunds. We never see your card details.",
           "Membership renews automatically at the end of each period until you cancel.",
           "You can cancel at any time from your account. Your membership then stays active until the end of the period you've already paid for, and doesn't renew after that.",
           "If we change the price, we'll tell you at least 30 days before it affects you, and you can cancel before it takes effect.",
@@ -147,7 +147,7 @@ const copy = {
     title: "Vilkårene, på vanlig norsk",
     intro:
       "Dette er vilkårene du godtar når du bruker DoggMatch. Vi har prøvd å skrive dem slik vi ville forklart dem til deg ansikt til ansikt, uten å gjemme noe i det små.",
-    updated: "16. august 2026",
+    updated: "1. desember 2026",
     contactPage: "kontaktsiden",
     privacyNotice: "personvernerklæring",
     writeToUs: "skrive til oss",
@@ -171,8 +171,8 @@ const copy = {
       membership: {
         title: "DoggMatch+ medlemskap og fakturering",
         items: [
-          "DoggMatch+ koster €8,69 per måned eller €61,99 per år. Prisene inkluderer mva. der det gjelder.",
-          "Betalinger håndteres trygt av Stripe. Vi ser aldri kortopplysningene dine. Stripe står for selve betalingen og sender kvitteringen på e-post.",
+          "DoggMatch+ koster €9,99 per måned eller €69,99 per år. Prisene inkluderer mva. der det gjelder.",
+          "Betalinger håndteres av nettforhandleren vår Paddle.com, «Merchant of Record» for alle bestillingene våre. Paddle tar imot betalingen, sender kvittering og faktura på e-post, svarer på kundespørsmål om betaling og tar seg av refusjoner. Vi ser aldri kortopplysningene dine.",
           "Medlemskapet fornyes automatisk ved slutten av hver periode inntil du sier opp.",
           "Du kan si opp når som helst fra kontoen din. Medlemskapet ditt forblir da aktivt ut perioden du allerede har betalt for, og fornyes ikke etter det.",
           "Hvis vi endrer prisen, sier vi fra minst 30 dager før det påvirker deg, og du kan si opp før det trer i kraft.",
@@ -231,7 +231,7 @@ const copy = {
     title: "Warunki, prostym językiem",
     intro:
       "To są warunki, które akceptujesz, korzystając z DoggMatch. Staraliśmy się napisać je tak, jak wyjaśnilibyśmy je tobie osobiście, nie ukrywając niczego w drobnym druku.",
-    updated: "16 sierpnia 2026",
+    updated: "1 grudnia 2026",
     contactPage: "stronę kontaktową",
     privacyNotice: "informację o prywatności",
     writeToUs: "napisz do nas",
@@ -255,8 +255,8 @@ const copy = {
       membership: {
         title: "Członkostwo DoggMatch+ i rozliczenia",
         items: [
-          "DoggMatch+ kosztuje 8,69 € miesięcznie lub 61,99 € rocznie. Ceny zawierają VAT tam, gdzie ma on zastosowanie.",
-          "Płatności są bezpiecznie obsługiwane przez Stripe. Nigdy nie widzimy danych twojej karty. Stripe realizuje samą płatność i wysyła potwierdzenie e-mailem.",
+          "DoggMatch+ kosztuje 9,99 € miesięcznie lub 69,99 € rocznie. Ceny zawierają VAT tam, gdzie ma on zastosowanie.",
+          "Płatności obsługuje nasz sprzedawca internetowy Paddle.com, czyli Merchant of Record wszystkich naszych zamówień. Paddle pobiera płatność, wysyła potwierdzenie i fakturę e-mailem, odpowiada na pytania klientów dotyczące płatności i zajmuje się zwrotami. Nigdy nie widzimy danych twojej karty.",
           "Członkostwo odnawia się automatycznie na koniec każdego okresu, dopóki go nie anulujesz.",
           "Możesz anulować w dowolnym momencie ze swojego konta. Twoje członkostwo pozostaje wtedy aktywne do końca opłaconego już okresu i nie odnawia się później.",
           "Jeśli zmienimy cenę, poinformujemy cię co najmniej 30 dni przed tym, zanim to na ciebie wpłynie, i możesz anulować, zanim zmiana wejdzie w życie.",
@@ -315,7 +315,7 @@ const copy = {
     title: "Vilkårene, i klart sprog",
     intro:
       "Det her er vilkårene, du accepterer, når du bruger DoggMatch. Vi har forsøgt at skrive dem, som vi ville forklare dem til dig ansigt til ansigt, uden at gemme noget i det med småt.",
-    updated: "16. august 2026",
+    updated: "1. december 2026",
     contactPage: "kontaktsiden",
     privacyNotice: "privatlivspolitik",
     writeToUs: "skriv til os",
@@ -339,8 +339,8 @@ const copy = {
       membership: {
         title: "DoggMatch+ medlemskab og fakturering",
         items: [
-          "DoggMatch+ koster 8,69 € om måneden eller 61,99 € om året. Priserne inkluderer moms, hvor det gælder.",
-          "Betalinger håndteres sikkert af Stripe. Vi ser aldrig dine kortoplysninger. Stripe står for selve betalingen og sender kvitteringen på e-mail.",
+          "DoggMatch+ koster 9,99 € om måneden eller 69,99 € om året. Priserne inkluderer moms, hvor det gælder.",
+          "Betalinger håndteres af vores online forhandler Paddle.com, «Merchant of Record» for alle vores bestillinger. Paddle modtager betalingen, sender kvittering og faktura på e-mail, svarer på kundespørgsmål om betaling og håndterer refusioner. Vi ser aldrig dine kortoplysninger.",
           "Medlemskabet fornyes automatisk ved udgangen af hver periode, indtil du opsiger det.",
           "Du kan opsige når som helst fra din konto. Dit medlemskab forbliver derefter aktivt ud den periode, du allerede har betalt for, og fornyes ikke derefter.",
           "Hvis vi ændrer prisen, fortæller vi dig det mindst 30 dage før det påvirker dig, og du kan opsige, før det træder i kraft.",
@@ -399,7 +399,7 @@ const copy = {
     title: "Villkoren, i klarspråk",
     intro:
       "Det här är villkoren du godkänner när du använder DoggMatch. Vi har försökt skriva dem som vi skulle förklara dem för dig personligen, utan att gömma något i det finstilta.",
-    updated: "16 augusti 2026",
+    updated: "1 december 2026",
     contactPage: "kontaktsidan",
     privacyNotice: "integritetspolicy",
     writeToUs: "skriv till oss",
@@ -423,8 +423,8 @@ const copy = {
       membership: {
         title: "DoggMatch+ medlemskap och fakturering",
         items: [
-          "DoggMatch+ kostar 8,69 € per månad eller 61,99 € per år. Priserna inkluderar moms där det gäller.",
-          "Betalningar hanteras säkert av Stripe. Vi ser aldrig dina kortuppgifter. Stripe sköter själva betalningen och skickar kvittot via e-post.",
+          "DoggMatch+ kostar 9,99 € per månad eller 69,99 € per år. Priserna inkluderar moms där det gäller.",
+          "Betalningar hanteras av vår återförsäljare online, Paddle.com, «Merchant of Record» för alla våra beställningar. Paddle tar emot betalningen, skickar kvitto och faktura via e-post, svarar på kundfrågor om betalning och sköter återbetalningar. Vi ser aldrig dina kortuppgifter.",
           "Medlemskapet förnyas automatiskt vid slutet av varje period tills du säger upp det.",
           "Du kan säga upp när som helst från ditt konto. Ditt medlemskap förblir då aktivt ut den period du redan har betalat för, och förnyas inte därefter.",
           "Om vi ändrar priset meddelar vi dig minst 30 dagar innan det påverkar dig, och du kan säga upp innan det träder i kraft.",
@@ -483,7 +483,7 @@ const copy = {
     title: "Ehdot selkokielellä",
     intro:
       "Nämä ovat ehdot, jotka hyväksyt käyttäessäsi DoggMatchia. Olemme yrittäneet kirjoittaa ne niin kuin selittäisimme ne sinulle kasvokkain, piilottamatta mitään pieneen präntätekstiin.",
-    updated: "16. elokuuta 2026",
+    updated: "1. joulukuuta 2026",
     contactPage: "yhteydenottosivun",
     privacyNotice: "tietosuojaselosteessamme",
     writeToUs: "kirjoita meille",
@@ -507,8 +507,8 @@ const copy = {
       membership: {
         title: "DoggMatch+ -jäsenyys ja laskutus",
         items: [
-          "DoggMatch+ maksaa 8,69 € kuukaudessa tai 61,99 € vuodessa. Hinnat sisältävät alv:n siellä, missä se on sovellettavissa.",
-          "Maksut hoitaa turvallisesti Stripe. Emme koskaan näe korttitietojasi. Stripe hoitaa itse maksun ja lähettää kuitin sähköpostitse.",
+          "DoggMatch+ maksaa 9,99 € kuukaudessa tai 69,99 € vuodessa. Hinnat sisältävät alv:n siellä, missä se on sovellettavissa.",
+          "Maksuja käsittelee verkkomyyjämme Paddle.com, kaikkien tilaustemme myyntiyhteisö (Merchant of Record). Paddle ottaa maksun vastaan, lähettää kuitin ja laskun sähköpostitse, vastaa maksuja koskeviin asiakaskysymyksiin ja hoitaa palautukset. Emme koskaan näe korttitietojasi.",
           "Jäsenyys uusiutuu automaattisesti jokaisen jakson lopussa, kunnes peruutat sen.",
           "Voit peruuttaa milloin tahansa tililtäsi. Jäsenyytesi pysyy tämän jälkeen voimassa jo maksamasi jakson loppuun, eikä se uusiudu sen jälkeen.",
           "Jos muutamme hintaa, kerromme siitä vähintään 30 päivää ennen kuin se vaikuttaa sinuun, ja voit peruuttaa ennen kuin se astuu voimaan.",
@@ -567,7 +567,7 @@ const copy = {
     title: "Die Bedingungen, in einfacher Sprache",
     intro:
       "Dies sind die Bedingungen, denen du zustimmst, wenn du DoggMatch nutzt. Wir haben versucht, sie so zu schreiben, wie wir sie dir persönlich erklären würden, ohne etwas im Kleingedruckten zu verstecken.",
-    updated: "16. August 2026",
+    updated: "1. Dezember 2026",
     contactPage: "Kontaktseite",
     privacyNotice: "Datenschutzerklärung",
     writeToUs: "schreib uns",
@@ -591,8 +591,8 @@ const copy = {
       membership: {
         title: "DoggMatch+ Mitgliedschaft und Abrechnung",
         items: [
-          "DoggMatch+ kostet 8,69 € pro Monat oder 61,99 € pro Jahr. Die Preise enthalten die Mehrwertsteuer, wo sie anfällt.",
-          "Zahlungen werden sicher über Stripe abgewickelt. Wir sehen deine Kartendaten nie. Stripe führt die eigentliche Zahlung aus und schickt die Quittung per E-Mail.",
+          "DoggMatch+ kostet 9,99 € pro Monat oder 69,99 € pro Jahr. Die Preise enthalten die Mehrwertsteuer, wo sie anfällt.",
+          "Zahlungen werden von unserem Online-Wiederverkäufer Paddle.com abgewickelt, dem Merchant of Record für alle unsere Bestellungen. Paddle zieht die Zahlung ein, schickt Quittung und Rechnung per E-Mail, beantwortet zahlungsbezogene Kundenanfragen und kümmert sich um Rückerstattungen. Wir sehen deine Kartendaten nie.",
           "Die Mitgliedschaft verlängert sich automatisch am Ende jedes Zeitraums, bis du sie kündigst.",
           "Du kannst jederzeit über dein Konto kündigen. Deine Mitgliedschaft bleibt dann bis zum Ende des bereits bezahlten Zeitraums aktiv und verlängert sich danach nicht mehr.",
           "Wenn wir den Preis ändern, sagen wir dir das mindestens 30 Tage bevor es dich betrifft, und du kannst kündigen, bevor es in Kraft tritt.",
@@ -652,7 +652,7 @@ const copy = {
     title: "Les conditions, en langage clair",
     intro:
       "Voici les conditions que vous acceptez en utilisant DoggMatch. Nous avons essayé de les rédiger comme nous vous les expliquerions en personne, sans rien cacher dans les petits caractères.",
-    updated: "16 août 2026",
+    updated: "1er décembre 2026",
     contactPage: "page de contact",
     privacyNotice: "politique de confidentialité",
     writeToUs: "écrivez-nous",
@@ -676,8 +676,8 @@ const copy = {
       membership: {
         title: "Adhésion DoggMatch+ et facturation",
         items: [
-          "DoggMatch+ coûte 8,69 € par mois ou 61,99 € par an. Les prix incluent la TVA lorsqu'elle s'applique.",
-          "Les paiements sont traités en toute sécurité par Stripe. Nous ne voyons jamais vos coordonnées bancaires. Stripe réalise le paiement lui-même et envoie le reçu par e-mail.",
+          "DoggMatch+ coûte 9,99 € par mois ou 69,99 € par an. Les prix incluent la TVA lorsqu'elle s'applique.",
+          "Les paiements sont gérés par notre revendeur en ligne Paddle.com, marchand officiel (Merchant of Record) de toutes nos commandes. Paddle encaisse le paiement, envoie le reçu et la facture par e-mail, répond aux questions des clients sur le paiement et gère les remboursements. Nous ne voyons jamais vos coordonnées bancaires.",
           "L'adhésion se renouvelle automatiquement à la fin de chaque période jusqu'à ce que vous l'annuliez.",
           "Vous pouvez annuler à tout moment depuis votre compte. Votre adhésion reste alors active jusqu'à la fin de la période déjà payée, et ne se renouvelle pas ensuite.",
           "Si nous modifions le prix, nous vous en informerons au moins 30 jours avant que cela ne vous affecte, et vous pourrez annuler avant que cela ne prenne effet.",
@@ -736,7 +736,7 @@ const copy = {
     title: "De voorwaarden, in gewone taal",
     intro:
       "Dit zijn de voorwaarden die je accepteert wanneer je DoggMatch gebruikt. We hebben geprobeerd ze zo te schrijven als we ze persoonlijk aan je zouden uitleggen, zonder iets te verbergen in de kleine lettertjes.",
-    updated: "16 augustus 2026",
+    updated: "1 december 2026",
     contactPage: "contactpagina",
     privacyNotice: "privacyverklaring",
     writeToUs: "schrijf ons",
@@ -760,8 +760,8 @@ const copy = {
       membership: {
         title: "DoggMatch+ lidmaatschap en facturering",
         items: [
-          "DoggMatch+ kost € 8,69 per maand of € 61,99 per jaar. Prijzen zijn inclusief btw waar van toepassing.",
-          "Betalingen worden veilig verwerkt door Stripe. Wij zien je kaartgegevens nooit. Stripe voert de betaling zelf uit en stuurt de ontvangstbevestiging per e-mail.",
+          "DoggMatch+ kost € 9,99 per maand of € 69,99 per jaar. Prijzen zijn inclusief btw waar van toepassing.",
+          "Betalingen worden afgehandeld door onze online wederverkoper Paddle.com, de Merchant of Record voor al onze bestellingen. Paddle incasseert de betaling, stuurt de ontvangstbevestiging en factuur per e-mail, beantwoordt klantvragen over betalingen en regelt terugbetalingen. Wij zien je kaartgegevens nooit.",
           "Het lidmaatschap wordt automatisch verlengd aan het einde van elke periode totdat je opzegt.",
           "Je kunt op elk moment opzeggen via je account. Je lidmaatschap blijft dan actief tot het einde van de reeds betaalde periode, en wordt daarna niet verlengd.",
           "Als we de prijs wijzigen, laten we het je minstens 30 dagen van tevoren weten, en je kunt opzeggen voordat het van kracht wordt.",

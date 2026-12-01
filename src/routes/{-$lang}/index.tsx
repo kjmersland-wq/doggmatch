@@ -128,7 +128,7 @@ const localCopy = {
     plusBody:
       "When the dog comes home, a little extra support can make the days feel lighter. DoggMatch+ helps you look after the everyday things that matter — calmly, in one place.",
     plusCta: "See how DoggMatch+ can help in everyday life",
-    plusPrice: "€8.69 a month, or €61.99 a year (VAT included where applicable)",
+    plusPrice: "€9.99 a month, or €69.99 a year (VAT included where applicable)",
     plusItems: ["A weekly training plan you can follow", "Food portions and a weight log", "A printable Dog Pack with travel papers"],
     plusPaused: "Checkout is paused while we move billing to Poland. The product is ready; payments are not.",
     plusWaitlistCta: "Notify me when membership opens",
@@ -186,7 +186,7 @@ const localCopy = {
     plusBody:
       "Når hunden kommer hjem, kan litt ekstra støtte gjøre dagene lettere. DoggMatch+ hjelper deg med alt det daglige som betyr noe — rolig og samlet på ett sted.",
     plusCta: "Se hvordan DoggMatch+ kan hjelpe i hverdagen",
-    plusPrice: "€8,69 i måneden, eller €61,99 i året (inkl. mva der det gjelder)",
+    plusPrice: "€9,99 i måneden, eller €69,99 i året (inkl. mva der det gjelder)",
     plusItems: ["En ukentlig treningsplan du kan følge", "Fôrporsjoner og vektlogg", "En utskriftsvennlig hundepakke med reisedokumenter"],
     plusPaused: "Betaling er satt på pause mens vi flytter fakturering til Polen. Produktet er klart; betalingen er det ikke.",
     plusWaitlistCta: "Si fra når medlemskap åpner",
@@ -244,7 +244,7 @@ const localCopy = {
     plusBody:
       "Gdy pies wróci do domu, odrobina wsparcia może sprawić, że dni staną się lżejsze. DoggMatch+ pomaga zadbać o codzienne sprawy, które mają znaczenie — spokojnie i w jednym miejscu.",
     plusCta: "Zobacz, jak DoggMatch+ może pomóc na co dzień",
-    plusPrice: "8,69 € miesięcznie lub 61,99 € rocznie (z VAT, gdzie ma zastosowanie)",
+    plusPrice: "9,99 € miesięcznie lub 69,99 € rocznie (z VAT, gdzie ma zastosowanie)",
     plusItems: ["Cotygodniowy plan treningu, który da się realizować", "Porcje jedzenia i dziennik wagi", "Pakiet Dog Pack do wydruku z dokumentami podróżnymi"],
     plusPaused: "Płatności są wstrzymane, dopóki przenosimy rozliczenia do Polski. Produkt jest gotowy; płatności jeszcze nie.",
     plusWaitlistCta: "Powiadom mnie, gdy członkostwo się otworzy",
@@ -302,7 +302,7 @@ const localCopy = {
     plusBody:
       "Når hunden kommer hjem, kan lidt ekstra støtte gøre dagene lettere. DoggMatch+ hjælper dig med de hverdagsting, der betyder noget — roligt og samlet ét sted.",
     plusCta: "Se, hvordan DoggMatch+ kan hjælpe i hverdagen",
-    plusPrice: "€8,69 om måneden eller €61,99 om året (inkl. moms, hvor det gælder)",
+    plusPrice: "€9,99 om måneden eller €69,99 om året (inkl. moms, hvor det gælder)",
     plusItems: ["En ugentlig træningsplan, du kan følge", "Foderportioner og vægtlog", "En printvenlig hundepakke med rejsepapirer"],
     plusPaused: "Betaling er sat på pause, mens vi flytter fakturering til Polen. Produktet er klar; betalingen er ikke.",
     plusWaitlistCta: "Giv mig besked, når medlemskab åbner",
@@ -360,7 +360,7 @@ const localCopy = {
     plusBody:
       "När hunden kommer hem kan lite extra stöd göra dagarna lättare. DoggMatch+ hjälper dig med vardagen som betyder något — lugnt och samlat på ett ställe.",
     plusCta: "Se hur DoggMatch+ kan hjälpa i vardagen",
-    plusPrice: "€8,69 i månaden eller €61,99 per år (inkl. moms där det gäller)",
+    plusPrice: "€9,99 i månaden eller €69,99 per år (inkl. moms där det gäller)",
     plusItems: ["En veckovis träningsplan du kan följa", "Foderportioner och viktlogg", "Ett utskrivbart hundpaket med resehandlingar"],
     plusPaused: "Betalningen är pausad medan vi flyttar faktureringen till Polen. Produkten är klar; betalningen är det inte.",
     plusWaitlistCta: "Meddela mig när medlemskap öppnar",
@@ -418,7 +418,7 @@ const localCopy = {
     plusBody:
       "Kun koira tulee kotiin, vähän lisätukea voi tehdä päivistä kevyempiä. DoggMatch+ auttaa arjen tärkeissä asioissa — rauhallisesti ja yhdessä paikassa.",
     plusCta: "Katso, miten DoggMatch+ voi auttaa arjessa",
-    plusPrice: "8,69 € kuukaudessa tai 61,99 € vuodessa (sis. ALV, jos sovellettavissa)",
+    plusPrice: "9,99 € kuukaudessa tai 69,99 € vuodessa (sis. ALV, jos sovellettavissa)",
     plusItems: ["Viikoittainen koulutussuunnitelma, jota voi seurata", "Ruokamäärät ja painopäiväkirja", "Tulostettava koirapaketti matka-asiakirjoineen"],
     plusPaused: "Maksu on tauolla, kun siirrämme laskutuksen Puolaan. Tuote on valmis; maksut eivät vielä.",
     plusWaitlistCta: "Ilmoita minulle, kun jäsenyys aukeaa",
@@ -476,7 +476,7 @@ const localCopy = {
     plusBody:
       "Wenn der Hund einzieht, kann ein bisschen zusätzliche Unterstützung die Tage leichter machen. DoggMatch+ hilft dir bei den alltäglichen Dingen, auf die es ankommt — ruhig und an einem Ort.",
     plusCta: "Sieh, wie DoggMatch+ im Alltag helfen kann",
-    plusPrice: "8,69 € im Monat oder 61,99 € im Jahr (inkl. MwSt., wo zutreffend)",
+    plusPrice: "9,99 € im Monat oder 69,99 € im Jahr (inkl. MwSt., wo zutreffend)",
     plusItems: ["Ein Wochen-Trainingsplan, dem du folgen kannst", "Futterportionen und Gewichtsprotokoll", "Ein druckbares Hunde-Paket mit Reiseunterlagen"],
     plusPaused: "Die Zahlung ist pausiert, während wir die Abrechnung nach Polen verlegen. Das Produkt ist bereit; die Zahlung noch nicht.",
     plusWaitlistCta: "Benachrichtige mich, wenn die Mitgliedschaft öffnet",
@@ -534,7 +534,7 @@ const localCopy = {
     plusBody:
       "Quand le chien arrive à la maison, un peu de soutien en plus peut rendre les journées plus légères. DoggMatch+ vous aide pour les petites choses du quotidien qui comptent — avec calme, au même endroit.",
     plusCta: "Découvrez comment DoggMatch+ peut aider au quotidien",
-    plusPrice: "8,69 € par mois ou 61,99 € par an (TVA incluse le cas échéant)",
+    plusPrice: "9,99 € par mois ou 69,99 € par an (TVA incluse le cas échéant)",
     plusItems: ["Un plan d'éducation hebdomadaire à suivre", "Portions d'alimentation et suivi du poids", "Un Dog Pack imprimable avec les papiers de voyage"],
     plusPaused: "Le paiement est suspendu le temps de transférer la facturation en Pologne. Le produit est prêt ; les paiements ne le sont pas encore.",
     plusWaitlistCta: "Prévenez-moi à l'ouverture de l'abonnement",
@@ -592,7 +592,7 @@ const localCopy = {
     plusBody:
       "Als de hond thuiskomt, kan een beetje extra steun de dagen lichter maken. DoggMatch+ helpt je met de dagelijkse dingen die ertoe doen — rustig en op één plek.",
     plusCta: "Bekijk hoe DoggMatch+ in het dagelijks leven kan helpen",
-    plusPrice: "€ 8,69 per maand of € 61,99 per jaar (incl. btw waar van toepassing)",
+    plusPrice: "€ 9,99 per maand of € 69,99 per jaar (incl. btw waar van toepassing)",
     plusItems: ["Een wekelijks trainingsplan dat je kunt volgen", "Voerporties en gewichtslog", "Een printbaar Dog Pack met reispapieren"],
     plusPaused: "Betalen is gepauzeerd terwijl we de facturatie naar Polen verhuizen. Het product is klaar; de betalingen nog niet.",
     plusWaitlistCta: "Laat me weten wanneer lidmaatschap opent",

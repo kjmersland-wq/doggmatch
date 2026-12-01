@@ -1,18 +1,9 @@
-# Roadmap: Creem → innebygd Stripe
+# Roadmap: Stripe → Paddle (merchant of record)
 
-## Temporary payments pause
-- [x] Show localized site-wide relocation notice and stop new checkout with one shared switch
-- [x] Verify notice, blocked purchase entry points and continued existing-user access
-
-- [x] Aktiver Lovable Payments med Stripe (testmiljø oppe)
-- [x] Produkter/priser: DoggMatch+ €8,69/mnd + €61,99/år (uendret)
-- [x] stripe.server.ts + stripe.ts (gateway-klient, webhook-verifisering)
-- [x] plus.functions.ts: embedded checkout, partnerkode 25 %/12 mnd (DMPARTNER25), membership, portal
-- [x] Webhook: Stripe-events → subscriptions + KM-TECHLABS (ugyldig signatur → 400, verifisert)
-- [x] join.tsx: embedded checkout-overlay; membership/portal oppdatert
-- [x] Creem-kode og -secrets slettet; alle tekster (9 språk) sier Stripe
-- [x] CSP utvidet med Stripe-domener; testmodus-banner montert
-- [x] Build OK; founder-livstid verifisert i preview ("You're already a member")
-- [ ] Publisert
-- [ ] Bruker: Stripe go-live (claim-konto → aktiver → installer Lovable-appen) for ekte betalinger
-- [ ] Etter eksplisitt gjenåpning og go-live: ett ekte testkjøp (venter på avsluttet betalingspause)
+- [x] Selger mot Paddle er fortsatt norsk ENK (org.nr. 934 044 029); eier bor i Polen (juridisk tekst uendret, Norge/Kristiansand)
+- [x] Stripe-kode fjernet; Paddle.js-checkout, webhook (Paddle-Signature), kundeportal
+- [x] Priser: 9,99 € / mnd og 69,99 € / år (over Paddles 10 USD-grense for «lavprisprodukter»)
+- [x] Vilkår og personvern oppdatert for Paddle (merchant of record), ny refusjonsside (/refunds), alle 9 språk
+- [ ] Bruker: avklar skattebosted/mva/trygd med regnskapsfører (Norge + Polen); oppdater src/lib/company.ts hvis selger endres
+- [ ] Bruker: Paddle-konto (sandbox + live), domenegodkjenning, produkter/priser, webhook-destinasjon, env-variabler
+- [ ] Bruker: sett PURCHASES_ENABLED = true når Paddle har godkjent siden

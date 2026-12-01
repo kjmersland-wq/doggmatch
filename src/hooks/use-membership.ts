@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { getMembership } from "@/lib/plus/plus.functions";
 import type { MembershipStatus } from "@/lib/plus/plus.functions";
-import { getStripeEnvironment } from "@/lib/stripe";
+import { getPaymentsEnvironment } from "@/lib/paddle";
 import { useAuth } from "./use-auth";
 
 const none: MembershipStatus = {
@@ -20,7 +20,7 @@ export function useMembership() {
 
   const query = useQuery({
     queryKey: ["membership", user?.id ?? "anonymous"],
-    queryFn: () => fetchMembership({ data: { environment: getStripeEnvironment() } }),
+    queryFn: () => fetchMembership({ data: { environment: getPaymentsEnvironment() } }),
     enabled: Boolean(user),
     staleTime: 30_000,
   });

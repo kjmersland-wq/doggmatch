@@ -1,6 +1,6 @@
 import { pick, type Locale } from "@/i18n";
 
-/** DoggMatch+ plans. Stripe price IDs (lookup keys) live in plus.functions.ts. */
+/** DoggMatch+ plans. Paddle price ids live in server env vars (see paddle.server.ts). */
 export type PlanId = "monthly" | "yearly";
 
 export const PLUS_PLANS: Record<PlanId, { label: string }> = {

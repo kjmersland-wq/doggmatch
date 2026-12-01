@@ -1,3 +1,4 @@
+import { COMPANY } from "@/lib/company";
 import { useQuizChromeActive } from "@/lib/quiz-chrome";
 import { Link } from "@tanstack/react-router";
 import { useCopy, useT } from "@/i18n";
@@ -7,6 +8,7 @@ import { withLangPrefix } from "@/lib/localized-path";
 
 const copy = {
   en: {
+    refunds: "Refund policy",
     blurb: "A calm, honest place to work out which dog would suit your life.",
     food: "Food & portions",
     canEat: "Can my dog eat this?",
@@ -14,6 +16,7 @@ const copy = {
     sources: "Sources & methodology",
   },
   no: {
+    refunds: "Refusjonspolicy",
     blurb: "Et rolig og ærlig sted å finne ut hvilken hund som ville passet livet ditt.",
     food: "Fôr og porsjoner",
     canEat: "Kan hunden spise dette?",
@@ -21,6 +24,7 @@ const copy = {
     sources: "Kilder og metode",
   },
   pl: {
+    refunds: "Polityka zwrotów",
     blurb: "Spokojne i szczere miejsce, by odkryć, jaki pies pasowałby do twojego życia.",
     food: "Jedzenie i porcje",
     canEat: "Czy mój pies może to zjeść?",
@@ -28,6 +32,7 @@ const copy = {
     sources: "Źródła i metodologia",
   },
   dk: {
+    refunds: "Refusionspolitik",
     blurb: "Et roligt og ærligt sted at finde ud af, hvilken hund der ville passe til dit liv.",
     food: "Foder og portioner",
     canEat: "Kan min hund spise dette?",
@@ -35,6 +40,7 @@ const copy = {
     sources: "Kilder og metode",
   },
   se: {
+    refunds: "Återbetalningspolicy",
     blurb: "En lugn och ärlig plats att ta reda på vilken hund som skulle passa ditt liv.",
     food: "Foder och portioner",
     canEat: "Kan min hund äta det här?",
@@ -42,6 +48,7 @@ const copy = {
     sources: "Källor och metod",
   },
   fi: {
+    refunds: "Palautuskäytäntö",
     blurb: "Rauhallinen ja rehellinen paikka selvittää, mikä koira sopisi elämääsi.",
     food: "Ruokinta ja annokset",
     canEat: "Voiko koirani syödä tätä?",
@@ -49,6 +56,7 @@ const copy = {
     sources: "Lähteet ja menetelmä",
   },
   de: {
+    refunds: "Rückerstattung",
     blurb: "Ein ruhiger, ehrlicher Ort, um herauszufinden, welcher Hund zu deinem Leben passt.",
     food: "Futter & Portionen",
     canEat: "Darf mein Hund das essen?",
@@ -56,6 +64,7 @@ const copy = {
     sources: "Quellen & Methodik",
   },
   fr: {
+    refunds: "Remboursements",
     blurb: "Un endroit calme et honnête pour découvrir quel chien correspondrait à votre vie.",
     food: "Alimentation et portions",
     canEat: "Mon chien peut-il manger ça ?",
@@ -63,6 +72,7 @@ const copy = {
     sources: "Sources et méthodologie",
   },
   nl: {
+    refunds: "Terugbetalingen",
     blurb: "Een rustige, eerlijke plek om uit te zoeken welke hond bij jouw leven past.",
     food: "Voeding & porties",
     canEat: "Mag mijn hond dit eten?",
@@ -84,14 +94,15 @@ export function SiteFooter() {
   return <SiteFooterFull />;
 }
 
-/** "Built and run by KM TECH LABS, org.nr. …" — never hidden; text unchanged until a new entity is supplied. */
+/** "Built and run by KM TECH LABS, org.nr. …, in Kristiansand, Norway." — never hidden. Details come from src/lib/company.ts. */
 function LegalLine({ className }: { className?: string }) {
   const t = useT();
   return (
     <p className={`text-xs leading-relaxed text-muted-foreground ${className ?? ""}`}>
       {t.footer.builtBy}{" "}
-      <span className="font-medium tracking-[0.02em] text-foreground">KM TECH LABS</span>,
-      org.nr. 934 044 029, {t.footer.builtIn}
+      <span className="font-medium tracking-[0.02em] text-foreground">{COMPANY.name}</span>
+      {COMPANY.registration ? `, org.nr. ${COMPANY.registration}` : ""}
+      {COMPANY.address ? `, ${COMPANY.address}` : ""}, {t.footer.builtIn}
     </p>
   );
 }
@@ -139,8 +150,8 @@ function SiteFooterFull() {
             <FooterLink to={withLangPrefix("/partners")}>{c.partner}</FooterLink>
             <FooterLink to={withLangPrefix("/privacy")}>{t.footer.privacy}</FooterLink>
             <FooterLink to={withLangPrefix("/terms")}>{t.footer.terms}</FooterLink>
-            <li>
-            </li>
+            <FooterLink to={withLangPrefix("/refunds")}>{c.refunds}</FooterLink>
+            <li></li>
           </FooterColumn>
         </div>
 

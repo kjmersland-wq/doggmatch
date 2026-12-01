@@ -33,6 +33,7 @@ import { Route as Char123LangChar125PartnersRouteImport } from './routes/{-$lang
 import { Route as Char123LangChar125PlusRouteImport } from './routes/{-$lang}/plus'
 import { Route as Char123LangChar125PricingRouteImport } from './routes/{-$lang}/pricing'
 import { Route as Char123LangChar125PrivacyRouteImport } from './routes/{-$lang}/privacy'
+import { Route as Char123LangChar125RefundsRouteImport } from './routes/{-$lang}/refunds'
 import { Route as Char123LangChar125ResetPasswordRouteImport } from './routes/{-$lang}/reset-password'
 import { Route as Char123LangChar125SourcesRouteImport } from './routes/{-$lang}/sources'
 import { Route as Char123LangChar125TermsRouteImport } from './routes/{-$lang}/terms'
@@ -216,6 +217,12 @@ const Char123LangChar125PrivacyRoute =
   Char123LangChar125PrivacyRouteImport.update({
     id: '/privacy',
     path: '/privacy',
+    getParentRoute: () => Char123LangChar125Route,
+  } as any)
+const Char123LangChar125RefundsRoute =
+  Char123LangChar125RefundsRouteImport.update({
+    id: '/refunds',
+    path: '/refunds',
     getParentRoute: () => Char123LangChar125Route,
   } as any)
 const Char123LangChar125ResetPasswordRoute =
@@ -523,6 +530,7 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/plus': typeof Char123LangChar125PlusRoute
   '/{-$lang}/pricing': typeof Char123LangChar125PricingRoute
   '/{-$lang}/privacy': typeof Char123LangChar125PrivacyRoute
+  '/{-$lang}/refunds': typeof Char123LangChar125RefundsRoute
   '/{-$lang}/reset-password': typeof Char123LangChar125ResetPasswordRoute
   '/{-$lang}/sources': typeof Char123LangChar125SourcesRoute
   '/{-$lang}/terms': typeof Char123LangChar125TermsRoute
@@ -593,6 +601,7 @@ export interface FileRoutesByTo {
   '/{-$lang}/plus': typeof Char123LangChar125PlusRoute
   '/{-$lang}/pricing': typeof Char123LangChar125PricingRoute
   '/{-$lang}/privacy': typeof Char123LangChar125PrivacyRoute
+  '/{-$lang}/refunds': typeof Char123LangChar125RefundsRoute
   '/{-$lang}/reset-password': typeof Char123LangChar125ResetPasswordRoute
   '/{-$lang}/sources': typeof Char123LangChar125SourcesRoute
   '/{-$lang}/terms': typeof Char123LangChar125TermsRoute
@@ -665,6 +674,7 @@ export interface FileRoutesById {
   '/{-$lang}/plus': typeof Char123LangChar125PlusRoute
   '/{-$lang}/pricing': typeof Char123LangChar125PricingRoute
   '/{-$lang}/privacy': typeof Char123LangChar125PrivacyRoute
+  '/{-$lang}/refunds': typeof Char123LangChar125RefundsRoute
   '/{-$lang}/reset-password': typeof Char123LangChar125ResetPasswordRoute
   '/{-$lang}/sources': typeof Char123LangChar125SourcesRoute
   '/{-$lang}/terms': typeof Char123LangChar125TermsRoute
@@ -740,6 +750,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/plus'
     | '/{-$lang}/pricing'
     | '/{-$lang}/privacy'
+    | '/{-$lang}/refunds'
     | '/{-$lang}/reset-password'
     | '/{-$lang}/sources'
     | '/{-$lang}/terms'
@@ -810,6 +821,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/plus'
     | '/{-$lang}/pricing'
     | '/{-$lang}/privacy'
+    | '/{-$lang}/refunds'
     | '/{-$lang}/reset-password'
     | '/{-$lang}/sources'
     | '/{-$lang}/terms'
@@ -881,6 +893,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/plus'
     | '/{-$lang}/pricing'
     | '/{-$lang}/privacy'
+    | '/{-$lang}/refunds'
     | '/{-$lang}/reset-password'
     | '/{-$lang}/sources'
     | '/{-$lang}/terms'
@@ -1105,6 +1118,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/{-$lang}/privacy'
       preLoaderRoute: typeof Char123LangChar125PrivacyRouteImport
+      parentRoute: typeof Char123LangChar125Route
+    }
+    '/{-$lang}/refunds': {
+      id: '/{-$lang}/refunds'
+      path: '/refunds'
+      fullPath: '/{-$lang}/refunds'
+      preLoaderRoute: typeof Char123LangChar125RefundsRouteImport
       parentRoute: typeof Char123LangChar125Route
     }
     '/{-$lang}/reset-password': {
@@ -1587,6 +1607,7 @@ interface Char123LangChar125RouteChildren {
   Char123LangChar125PlusRoute: typeof Char123LangChar125PlusRoute
   Char123LangChar125PricingRoute: typeof Char123LangChar125PricingRoute
   Char123LangChar125PrivacyRoute: typeof Char123LangChar125PrivacyRoute
+  Char123LangChar125RefundsRoute: typeof Char123LangChar125RefundsRoute
   Char123LangChar125ResetPasswordRoute: typeof Char123LangChar125ResetPasswordRoute
   Char123LangChar125SourcesRoute: typeof Char123LangChar125SourcesRoute
   Char123LangChar125TermsRoute: typeof Char123LangChar125TermsRoute
@@ -1635,6 +1656,7 @@ const Char123LangChar125RouteChildren: Char123LangChar125RouteChildren = {
   Char123LangChar125PlusRoute: Char123LangChar125PlusRoute,
   Char123LangChar125PricingRoute: Char123LangChar125PricingRoute,
   Char123LangChar125PrivacyRoute: Char123LangChar125PrivacyRoute,
+  Char123LangChar125RefundsRoute: Char123LangChar125RefundsRoute,
   Char123LangChar125ResetPasswordRoute: Char123LangChar125ResetPasswordRoute,
   Char123LangChar125SourcesRoute: Char123LangChar125SourcesRoute,
   Char123LangChar125TermsRoute: Char123LangChar125TermsRoute,

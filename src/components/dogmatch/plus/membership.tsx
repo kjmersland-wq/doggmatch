@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { useMembership } from "@/hooks/use-membership";
 import { openBillingPortal } from "@/lib/plus/plus.functions";
-import { getStripeEnvironment } from "@/lib/stripe";
+import { getPaymentsEnvironment } from "@/lib/paddle";
 import { Panel } from "@/components/dogmatch/care/parts";
 import { Button, ButtonLink } from "@/components/dogmatch/ui";
 import { useCopy, useLocale, INTL_LOCALE } from "@/i18n";
@@ -318,7 +318,7 @@ export function AccountMembership() {
     setBusy(true);
     try {
       const result = await toPortal({
-        data: { environment: getStripeEnvironment(), returnUrl: window.location.href },
+        data: { environment: getPaymentsEnvironment(), returnUrl: window.location.href },
       });
       if ("error" in result) throw new Error(result.error);
       window.open(result.url, "_blank", "noopener");

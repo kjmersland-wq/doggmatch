@@ -18,7 +18,7 @@ test("new purchases stay paused until explicitly reopened", () => {
   expect(PURCHASES_ENABLED).toBe(false);
 });
 
-test("checkout rejects new subscriptions before customer, referral or Stripe work", async () => {
+test("checkout rejects new subscriptions before customer, referral or Paddle work", async () => {
   const { createPlusCheckout } = await import("./plus.functions");
   const handler = createPlusCheckout;
   const context = new Proxy({}, {

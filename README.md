@@ -130,13 +130,18 @@ loaded from an external host, so image URLs cannot break.
 - Every public table has RLS enabled with narrow policies and explicit grants.
 - Contact and waitlist endpoints validate input, use a honeypot and rate limiting.
 
-## Future monetization
+## DoggMatch+ billing (Paddle)
 
-DoggMatch+ planned pricing:
+DoggMatch+ is sold through [Paddle](https://www.paddle.com), the merchant of record
+(Paddle collects payment, handles VAT/sales tax, sends receipts and processes refunds).
 
-- €7.99 / month
-- €59.99 / year
+- Plans: **€9.99 / month** and **€69.99 / year** (VAT included where it applies).
+- Checkout: Paddle.js overlay, opened from `src/components/dogmatch/plus/join.tsx` after the
+  server validates the plan and any partner code (`createPlusCheckout`).
+- Webhook: `/api/public/payments/webhook?env=live|sandbox` verifies `Paddle-Signature` and
+  syncs the `subscriptions` table. Billing portal links come from Paddle's customer portal API.
+- Single switch: `PURCHASES_ENABLED` in `src/lib/purchases.ts` (currently `false` until Paddle
+  approves the site and live prices exist). Existing access, webhooks and the portal are unaffected.
+- Required env vars are listed (names only) in `.env.example`.
+- Legal entity details (seller shown to Paddle and in the footer) live in `src/lib/company.ts`.
 
-The subscription and payment system is **not implemented**. There is no Stripe code,
-no Stripe keys and no active checkout — the `/plus` page is a showcase with a
-waitlist only.

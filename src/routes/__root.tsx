@@ -19,8 +19,8 @@ import { SiteHeader } from "@/components/dogmatch/site-header";
 import { SiteFooter } from "@/components/dogmatch/site-footer";
 import { MobileTabs } from "@/components/dogmatch/mobile-tabs";
 import { withLangPrefix } from "@/lib/localized-path";
+import { COMPANY } from "@/lib/company";
 import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
-import { PaymentsPausedNotice } from "@/components/PaymentsPausedNotice";
 
 const shellCopy = {
   en: {
@@ -235,16 +235,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             "A friendly, honest way to work out which dog would really suit your life.",
           publisher: {
             "@type": "Organization",
-            name: "KM TECH LABS",
-            legalName: "KM TECH LABS",
+            name: COMPANY.name,
+            legalName: COMPANY.name,
             url: "https://www.doggmatch.com/",
             logo: "https://www.doggmatch.com/icon-192.png",
             address: {
               "@type": "PostalAddress",
-              addressLocality: "Kristiansand",
-              addressCountry: "NO",
+              ...(COMPANY.city ? { addressLocality: COMPANY.city } : {}),
+              ...(COMPANY.address ? { streetAddress: COMPANY.address } : {}),
+              addressCountry: COMPANY.countryCode,
             },
-            identifier: "934 044 029",
+            ...(COMPANY.registration ? { identifier: COMPANY.registration } : {}),
           },
         }),
       },
@@ -337,7 +338,6 @@ function RootBody({ queryClient }: { queryClient: QueryClient }) {
         <PaymentTestModeBanner />
         <SiteHeader />
         <main id="main" className="pb-20 pt-[72px] print:p-0 lg:pb-0">
-          <PaymentsPausedNotice />
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <Outlet />
         </main>
